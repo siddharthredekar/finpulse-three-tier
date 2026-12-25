@@ -96,7 +96,7 @@ pipeline {
                         passwordVariable: 'DH_TOKEN'
                     ),
                     sshUserPrivateKey(
-                        credentialsId: 'git',
+                        credentialsId: 'jenkin',
                         keyFileVariable: 'SSH_KEY'
                     )
                 ]) {
