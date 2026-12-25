@@ -1,11 +1,17 @@
 const { Pool } = require('pg');
+const fs = require('fs');
+const path = require('path');
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : false,
-  max: 10,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000
+
+  ssl: {
+    ca: fs.readFileSync(
+      path.join(__dirname, 'certs', 'global-bundle.pem'),
+      'utf8'
+    ),
+    rejectUnauthorized: true
+  }
 });
 
 module.exports = pool;

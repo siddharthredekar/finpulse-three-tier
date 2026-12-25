@@ -20,10 +20,8 @@ services:
     build: ./backend
     container_name: finpulse-backend
     restart: unless-stopped
-    environment:
-      PORT: 3000
-      DATABASE_URL: ${DATABASE_URL:-postgresql://finpulse_user:local_demo_password_change_me@db:5432/finpulse}
-      DB_SSL: ${DB_SSL:-false}
+    env_file:
+      - .env      
     depends_on:
       db:
         condition: service_healthy
