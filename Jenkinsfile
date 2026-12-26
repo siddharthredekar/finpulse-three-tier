@@ -129,11 +129,10 @@ pipeline {
 
                             docker build \
                                 -t "$FRONTEND_IMAGE:v${VERSION}" \
-                                -t "$FRONTEND_IMAGE:latest" \
                                 ./frontend
 
                             docker push "$FRONTEND_IMAGE:v${VERSION}"
-                            docker push "$FRONTEND_IMAGE:latest"
+        
 
                             git tag "$NEW_TAG"
                             git push "$GITHUB_REPO" "$NEW_TAG"
@@ -158,11 +157,10 @@ pipeline {
 
                             docker build \
                                 -t "$BACKEND_IMAGE:v${VERSION}" \
-                                -t "$BACKEND_IMAGE:latest" \
                                 ./backend
 
                             docker push "$BACKEND_IMAGE:v${VERSION}"
-                            docker push "$BACKEND_IMAGE:latest"
+                            
 
                             git tag "$NEW_TAG"
                             git push "$GITHUB_REPO" "$NEW_TAG"
